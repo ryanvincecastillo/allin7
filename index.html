@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllIn7 - Your All-in-One Web Launch in a Week</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2563eb;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #2563eb;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(37, 99, 235, 0.03), transparent);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: #1e293b;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-text .highlight {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #64748b;
+            animation: slideInLeft 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+            animation: slideInLeft 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(37, 99, 235, 0.35);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .countdown-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .countdown-circle::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #2563eb, #1e40af, #3b82f6);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .countdown-circle .number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-circle .text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Packages Section */
+        .packages {
+            padding: 6rem 0;
+            background: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 4rem;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .package-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid #f1f5f9;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa);
+            transition: left 0.5s ease;
+        }
+
+        .package-card:hover::before {
+            left: 0;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border-color: #e2e8f0;
+        }
+
+        .package-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .package-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-description {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            padding: 0.75rem 0;
+            position: relative;
+            padding-left: 2rem;
+            color: #475569;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .package-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            background: #ecfdf5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .package-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .package-button:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+            transform: translateY(-2px);
+        }
+
+        /* Process Section */
+        .process {
+            padding: 6rem 0;
+            background: #f8fafc;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .step-description {
+            color: #64748b;
+        }
+
+        /* Founders Section */
+        .founders {
+            padding: 6rem 0;
+            background: #ffffff;
+        }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .founder-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .founder-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .founder-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2563eb;
+            border: 3px solid #f1f5f9;
+        }
+
+        .founder-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-role {
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .founder-description {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #60a5fa;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .countdown-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .countdown-circle .number {
+                font-size: 3rem;
+            }
+
+            .packages-grid, .founders-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">AllIn7</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#founders">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Your <span class="highlight">All-in-One</span> Web Launch in a Week</h1>
+                        <p>Transform your business with a stunning, professional website delivered in just 7 days. Complete packages with hosting, domain, and everything you need to go live.</p>
+                        <a href="#packages" class="cta-button">Get Started Today</a>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="countdown-circle">
+                            <div class="number">7</div>
+                            <div class="text">Days to<br>Launch</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="packages">
+            <div class="container">
+                <h2 class="section-title">Web in a Week – All-In Packages</h2>
+                <p class="section-subtitle">Professional websites with hosting, domain, and setup included</p>
+                
+                <div class="packages-grid">
+                    <div class="package-card">
+                        <div class="package-header">
+                            <div class="package-name">Starter All-In</div>
+                            <div class="package-price">₱18,000</div>
+                            <div class="package-description">Perfect for small businesses & professionals</div>
+                        </div>
+                        <ul class="package-features">
+                            <li>1–3 Pages (Home, About, Contact)</li>
+                            <li>Mobile-Friendly Design</li>
+                            <li>Contact Form Integration</li>
+                            <li>Social Media Links</li>
+                            <li>1-Year Hosting + Domain Included</li>
+                            <li>Professional Email Setup</li>
+                            <li>No Hidden Fees</li>
+                        </ul>
+                        <button class="package-button">Choose Starter Package</button>
+                    </div>
+
+                    <div class="package-card">
+                        <div class="package-header">
+                            <div class="package-name">Growth All-In</div>
+                            <div class="package-price">₱28,000</div>
+                            <div class="package-description">Ideal for growing businesses</div>
+                        </div>
+                        <ul class="package-features">
+                            <li>4–6 Pages with Advanced Layout</li>
+                            <li>Blog or Services Page</li>
+                            <li>Booking System Integration</li>
+                            <li>Basic SEO Setup</li>
+                            <li>Google Analytics Integration</li>
+                            <li>1 Round of Revisions</li>
+                            <li>1-Year Hosting + Domain Included</li>
+                        </ul>
+                        <button class="package-button">Choose Growth Package</button>
+                    </div>
+
+                    <div class="package-card">
+                        <div class="package-header">
+                            <div class="package-name">E-Commerce All-In</div>
+                            <div class="package-price">₱40,000</div>
+                            <div class="package-description">Perfect for online shops & sellers</div>
+                        </div>
+                        <ul class="package-features">
+                            <li>Up to 10 Products (expandable)</li>
+                            <li>Shopping Cart & Checkout System</li>
+                            <li>Payment Gateway Integration</li>
+                            <li>Inventory Management</li>
+                            <li>Advanced SEO & Analytics</li>
+                            <li>Order Management System</li>
+                            <li>2 Rounds of Revisions</li>
+                        </ul>
+                        <button class="package-button">Choose E-Commerce Package</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="process">
+            <div class="container">
+                <h2 class="section-title">Our 7-Day Workflow</h2>
+                <p class="section-subtitle">Streamlined process to get your website live quickly</p>
+                
+                <div class="process-grid">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Kickoff</div>
+                        <div class="step-description">Content gathering, requirements analysis, and project setup</div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">2-3</div>
+                        <div class="step-title">Design & Build</div>
+                        <div class="step-description">Custom design creation and website development</div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Review</div>
+                        <div class="step-description">Client review, feedback collection, and quality assurance</div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">5-6</div>
+                        <div class="step-title">Revisions</div>
+                        <div class="step-description">Final revisions, optimization, and pre-launch testing</div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">7</div>
+                        <div class="step-title">Launch</div>
+                        <div class="step-description">Website launch, training, and handover documentation</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="founders" class="founders">
+            <div class="container">
+                <h2 class="section-title">Meet Our Founders</h2>
+                <p class="section-subtitle">Experienced professionals dedicated to your web success</p>
+                
+                <div class="founders-grid">
+                    <div class="founder-card">
+                        <div class="founder-avatar">MG</div>
+                        <div class="founder-name">Mervin Melo Gamueta</div>
+                        <div class="founder-role">Co-Founder & Technical Director</div>
+                        <div class="founder-description">Expert in web development and digital solutions with years of experience in creating professional websites that drive business growth.</div>
+                    </div>
+                    
+                    <div class="founder-card">
+                        <div class="founder-avatar">RC</div>
+                        <div class="founder-name">Ryan Vince Castillo</div>
+                        <div class="founder-role">Co-Founder & Creative Director</div>
+                        <div class="founder-description">Specializes in user experience design and brand development, ensuring every website delivers exceptional results for our clients.</div>
+                    </div>
+                    
+                    <div class="founder-card">
+                        <div class="founder-avatar">BC</div>
+                        <div class="founder-name">Brian Junly Campos</div>
+                        <div class="founder-role">Co-Founder & Business Development</div>
+                        <div class="founder-description">Focuses on client relationships and strategic partnerships, ensuring seamless project delivery and exceptional customer satisfaction.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AllIn7</h3>
+                    <p>Your All-in-One Web Launch in a Week</p>
+                    <p>Professional websites delivered fast, without compromise. Complete packages with hosting, domain, and professional setup included.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Packages</h3>
+                    <p>Starter Package - ₱18,000</p>
+                    <p>Growth Package - ₱28,000</p>
+                    <p>E-Commerce Package - ₱40,000</p>
+                    <p style="margin-top: 1rem; font-style: italic;">No hidden fees. 1-year hosting included.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Get Started</h3>
+                    <p>Ready to launch your professional website?</p>
+                    <p><a href="mailto:hello@allin7.com">hello@allin7.com</a></p>
+                    <p><a href="tel:+639123456789">+63 912 345 6789</a></p>
+                    <p style="margin-top: 1rem;">Response time: Within 24 hours</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AllIn7. All rights reserved. | Founded by Mervin Melo Gamueta, Ryan Vince Castillo & Brian Junly Campos</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.package-card, .process-step, .founder-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Package button click handlers
+        document.querySelectorAll('.package-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const packageName = this.closest('.package-card').querySelector('.package-name').textContent;
+                const packagePrice = this.closest('.package-card').querySelector('.package-price').textContent;
+                
+                // Create a more professional alert/modal simulation
+                const message = `Thank you for your interest in the ${packageName} (${packagePrice})!\n\nOur team will contact you within 24 hours to discuss your project requirements and begin your 7-day web launch journey.\n\nNext steps:\n1. Project consultation call\n2. Content gathering\n3. Design & development\n4. Launch in 7 days!`;
+                
+                alert(message);
+                
+                // In a real implementation, this would submit to a form or CRM
+                console.log(`Package selected: ${packageName} - ${packagePrice}`);
+            });
+        });
+
+        // Add subtle parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero::before');
+            if (parallax) {
+                const speed = scrolled * 0.5;
+                // Applied via CSS animation instead
+            }
+        });
+    </script>
+</body>
+</html>
